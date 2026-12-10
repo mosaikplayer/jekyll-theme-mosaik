@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<div class="home">
+  {% include theme/hero.html hero=page.hero %}
+  {%- if page.features and page.features.size > 0 %}
+  <section class="section features">
+    {%- for f in page.features %}
+    {% include theme/feature-row.html feature=f %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+  {% include theme/feature-grid.html grid=page.grid %}
+  {%- if page.faq and page.faq.size > 0 %}
+  <section class="section section--narrow">
+    {%- if page.faq_title and page.faq_title != '' %}
+    <header class="section__header">
+      <h2>{{ page.faq_title | escape }}</h2>
+    </header>
+    {%- endif %}
+    {% include theme/faq.html items=page.faq %}
+  </section>
+  {%- endif %}
+  {%- assign home_body = content | strip %}
+  {%- if home_body != '' %}
+  <section class="section section--narrow prose">
+{{ content }}
+  </section>
+  {%- endif %}
+</div>

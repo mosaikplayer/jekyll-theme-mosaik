@@ -1,0 +1,13 @@
+{%- comment -%}
+  The linked App Store badge. The artwork belongs to the site, not the theme.
+  Writes nothing without app_store.url and app_store.badge_light.
+{%- endcomment -%}
+{%- assign store = site.app_store -%}
+{%- if store.url and store.badge_light -%}
+{%- assign badge_label = store.label | default: 'Download on the App Store' -%}
+{%- assign badge_dark = store.badge_dark | default: store.badge_light %}
+<a class="store-badge" href="{{ store.url }}">
+  <img class="show-light" src="{{ store.badge_light | relative_url }}" alt="{{ badge_label | escape }}" width="{{ store.badge_width }}" height="{{ store.badge_height }}" loading="lazy">
+  <img class="show-dark" src="{{ badge_dark | relative_url }}" alt="{{ badge_label | escape }}" width="{{ store.badge_width }}" height="{{ store.badge_height }}" loading="lazy">
+</a>
+{%- endif -%}

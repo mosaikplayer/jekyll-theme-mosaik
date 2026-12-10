@@ -1,0 +1,40 @@
+# DEMO ONLY. A site that uses this theme never reads this file.
+# Together with demo/ it builds the placeholder site that shows every
+# layout and component. Remove both with: git rm -r demo _config.yml
+title: Appname
+tagline: Placeholder tagline for an app
+description: Placeholder description. This demo shows the theme with dummy content.
+lang: en
+noindex: true
+
+# Without this, the github-pages gem adds jekyll-theme-primer and its stylesheet.
+theme: null
+data_dir: demo/_data
+permalink: pretty
+plugins:
+  - jekyll-sitemap
+
+brand:
+  logo: /demo/img/logo.svg
+  logo_dark: /demo/img/logo-dark.svg
+
+app_store:
+  url: "#"
+  badge_light: /demo/img/badge-light.svg
+  badge_dark: /demo/img/badge-dark.svg
+  badge_width: 120
+  badge_height: 40
+
+extra_css:
+  - /demo/demo.css
+
+# In Jekyll 3.10 this list replaces the default one, so it is complete.
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - jekyll-theme-mosaik.gemspec
+  - scripts
+  - vendor
+  - node_modules

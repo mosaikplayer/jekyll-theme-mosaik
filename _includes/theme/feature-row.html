@@ -1,0 +1,14 @@
+{%- assign feature = include.feature -%}
+<article class="feature-row">
+  <div class="feature-row__text">
+    <h2>{{ feature.title | escape }}</h2>
+    {%- if feature.text and feature.text != '' %}
+    <div class="prose">{{ feature.text | markdownify }}</div>
+    {%- endif %}
+  </div>
+  {%- if feature.screenshot %}
+  <div class="feature-row__media">
+    {% include theme/screenshot.html shot=feature.screenshot %}
+  </div>
+  {%- endif %}
+</article>

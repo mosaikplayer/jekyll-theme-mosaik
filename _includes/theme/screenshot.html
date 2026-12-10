@@ -1,0 +1,16 @@
+{%- comment -%}
+  One app screenshot. Call: {% include theme/screenshot.html shot=shot %}
+  shot: light (path), dark (path, optional), alt, width, height (pixel size of
+  the file), frame (false: no rounded frame).
+{%- endcomment -%}
+{%- assign shot = include.shot -%}
+{%- if shot and shot.light -%}
+<figure class="shot{% unless shot.frame == false %} shot--framed{% endunless %}">
+  {%- if shot.dark and shot.dark != '' %}
+  <img class="shot__img show-light" src="{{ shot.light | relative_url }}" alt="{{ shot.alt | escape }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+  <img class="shot__img show-dark" src="{{ shot.dark | relative_url }}" alt="{{ shot.alt | escape }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+  {%- else %}
+  <img class="shot__img" src="{{ shot.light | relative_url }}" alt="{{ shot.alt | escape }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+  {%- endif %}
+</figure>
+{%- endif -%}

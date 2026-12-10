@@ -1,0 +1,6 @@
+/* DEMO ONLY: shows how a site overrides a theme token in both modes. */
+:root { --radius-m: 14px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --radius-m: 14px; }
+}
+:root[data-theme="dark"] { --radius-m: 14px; }

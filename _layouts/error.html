@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="page page--narrow page--center">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose">
+{{ content }}
+  </div>
+  <p><a class="button" href="{{ '/' | relative_url }}">{{ site.strings.home | default: 'Back to the home page' }}</a></p>
+</article>

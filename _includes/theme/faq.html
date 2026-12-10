@@ -1,0 +1,12 @@
+{%- comment -%}
+  Questions that open in place. Call: {% include theme/faq.html items=page.faq %}
+  items: list of q (text) and a (Markdown).
+{%- endcomment -%}
+<div class="faq">
+  {%- for item in include.items %}
+  <details class="faq__item">
+    <summary>{{ item.q | escape }}</summary>
+    <div class="prose">{{ item.a | markdownify }}</div>
+  </details>
+  {%- endfor %}
+</div>

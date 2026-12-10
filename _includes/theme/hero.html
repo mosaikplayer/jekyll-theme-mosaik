@@ -1,0 +1,39 @@
+{%- assign hero = include.hero -%}
+<section class="hero">
+  {%- if hero.icon %}
+  {%- if site.brand.logo and site.brand.logo != '' %}
+  {%- if site.brand.logo_dark and site.brand.logo_dark != '' %}
+  <img class="hero__icon show-light" src="{{ site.brand.logo | relative_url }}" alt="" width="88" height="88" loading="lazy">
+  <img class="hero__icon show-dark" src="{{ site.brand.logo_dark | relative_url }}" alt="" width="88" height="88" loading="lazy">
+  {%- else %}
+  <img class="hero__icon" src="{{ site.brand.logo | relative_url }}" alt="" width="88" height="88" loading="lazy">
+  {%- endif %}
+  {%- endif %}
+  {%- endif %}
+  <h1 class="hero__headline">{{ hero.headline | default: site.title | escape }}</h1>
+  {%- assign hero_tagline = hero.tagline | default: site.tagline %}
+  {%- if hero_tagline and hero_tagline != '' %}
+  <p class="hero__tagline">{{ hero_tagline | escape }}</p>
+  {%- endif %}
+  {%- capture hero_actions %}
+    {%- unless hero.badge == false %}{% include theme/app-store-badge.html %}{% endunless %}
+    {%- if hero.cta.label and hero.cta.url %}
+    <a class="button" href="{{ hero.cta.url | relative_url }}">{{ hero.cta.label | escape }}</a>
+    {%- endif %}
+  {%- endcapture %}
+  {%- assign hero_actions_text = hero_actions | strip %}
+  {%- if hero_actions_text != '' %}
+  <div class="hero__actions">{{ hero_actions }}
+  </div>
+  {%- endif %}
+  {%- if hero.note and hero.note != '' %}
+  <p class="hero__note">{{ hero.note | escape }}</p>
+  {%- endif %}
+  {%- if hero.screenshots and hero.screenshots.size > 0 %}
+  <div class="hero__shots">
+    {%- for s in hero.screenshots limit: 3 %}
+    {% include theme/screenshot.html shot=s %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <nav aria-label="{{ site.strings.footer_nav | default: 'Footer' }}">
+      <ul>
+        {%- for item in site.data.navigation.main %}
+        {%- include theme/nav-current.html item=item %}
+        <li><a href="{{ item.url | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+        {%- endfor %}
+        {%- for item in site.data.navigation.footer %}
+        {%- include theme/nav-current.html item=item %}
+        <li><a href="{{ item.url | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <p class="site-footer__meta">
+      <button class="theme-reset" type="button" data-theme-reset>{{ site.strings.use_system | default: 'Use system setting' }}</button>
+      <span>© {{ site.time | date: '%Y' }} {{ site.copyright | default: site.title | escape }}</span>
+    </p>
+  </div>
+</footer>

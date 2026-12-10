@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="page page--narrow">
+  {%- unless page.heading == false %}
+  <h1>{{ page.title | escape }}</h1>
+  {%- endunless %}
+  <div class="prose">
+{{ content }}
+  </div>
+</article>

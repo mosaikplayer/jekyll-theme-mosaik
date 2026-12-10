@@ -1,0 +1,8 @@
+- title: Basics
+  items:
+    - { title: Overview, url: /docs/ }
+    - { title: Prose styles, url: /docs/prose/ }
+    - { title: "A second page with a rather long title that wraps", url: /docs/second/ }
+- title: More
+  items:
+    - { title: Outside the docs folder, url: /outside/ }

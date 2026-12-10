@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="page page--narrow">
+  {%- unless page.heading == false %}
+  <h1>{{ page.title | escape }}</h1>
+  {%- if page.description and page.description != '' %}
+  <p class="lead">{{ page.description | escape }}</p>
+  {%- endif %}
+  {%- endunless %}
+  <div class="prose">
+{{ content }}
+  </div>
+  {%- if page.faq and page.faq.size > 0 %}
+  <section class="page__faq">
+    {%- if page.faq_title and page.faq_title != '' %}
+    <h2>{{ page.faq_title | escape }}</h2>
+    {%- endif %}
+    {% include theme/faq.html items=page.faq %}
+  </section>
+  {%- endif %}
+</article>

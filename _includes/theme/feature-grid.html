@@ -1,0 +1,23 @@
+{%- assign grid = include.grid -%}
+{%- if grid.items and grid.items.size > 0 -%}
+<section class="section feature-grid">
+  {%- if grid.title and grid.title != '' %}
+  <header class="section__header">
+    <h2>{{ grid.title | escape }}</h2>
+    {%- if grid.lead and grid.lead != '' %}
+    <p class="lead">{{ grid.lead | escape }}</p>
+    {%- endif %}
+  </header>
+  {%- endif %}
+  <ul class="feature-grid__list">
+    {%- for item in grid.items %}
+    <li class="card">
+      <h3>{{ item.title | escape }}</h3>
+      {%- if item.text and item.text != '' %}
+      <p>{{ item.text | escape }}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}
