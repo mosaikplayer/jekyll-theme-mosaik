@@ -2,7 +2,7 @@
 
 A Jekyll theme for the landing page of an app: a home page with screenshots, documentation, a support page, and plain pages such as Imprint and Privacy.
 
-- Static: no transitions or animations, no sticky bar, nothing moves.
+- Static: no transitions or animations. The top bar stays at the top of the window; nothing else moves or follows the scroll position.
 - Light and dark mode with a toggle; the choice is kept in one `localStorage` key, `theme`.
 - Self-contained: system fonts, no requests to other hosts, no cookies, no framework, no Node build.
 - Works without JavaScript: the site follows the system setting and every tab stays reachable.
@@ -53,7 +53,7 @@ Pin the theme to a commit. The theme contributes `_layouts/`, `_includes/theme/`
 | `noindex` | boolean | `true` | robots noindex on every page |
 | `strings.*` | strings | see below | interface texts |
 
-Interface texts and their defaults: `strings.skip` "Skip to content", `strings.menu` "Menu", `strings.main_nav` "Main", `strings.footer_nav` "Footer", `strings.dark_mode` "Dark mode", `strings.use_system` "Use system setting", `strings.docs_nav` "Documentation", `strings.docs_menu` "Documentation pages", `strings.pager` "Previous and next page", `strings.previous` "Previous", `strings.next` "Next", `strings.home` "Back to the home page".
+Interface texts and their defaults: `strings.skip` "Skip to content", `strings.menu` "Menu", `strings.main_nav` "Main", `strings.footer_nav` "Footer", `strings.dark_mode` "Dark mode", `strings.docs_nav` "Documentation", `strings.docs_menu` "Documentation pages", `strings.pager` "Previous and next page", `strings.previous` "Previous", `strings.next` "Next", `strings.home` "Back to the home page".
 
 To override a color in both modes, write the light value on `:root` and the dark value in both dark selectors:
 

@@ -10,7 +10,6 @@
 
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   var toggle = document.querySelector('[data-theme-toggle]');
-  var reset = document.querySelector('[data-theme-reset]');
 
   function stored() {
     try {
@@ -32,17 +31,9 @@
   }
 
   function choose(value) {
-    if (value) {
-      root.setAttribute('data-theme', value);
-    } else {
-      root.removeAttribute('data-theme');
-    }
+    root.setAttribute('data-theme', value);
     try {
-      if (value) {
-        localStorage.setItem(KEY, value);
-      } else {
-        localStorage.removeItem(KEY);
-      }
+      localStorage.setItem(KEY, value);
     } catch (e) {}
     sync();
   }
@@ -63,16 +54,6 @@
     });
   }
 
-  if (reset) {
-    reset.addEventListener('click', function () {
-      var links = document.querySelectorAll('.site-footer nav a');
-      choose(null);
-      if (links.length) {
-        links[links.length - 1].focus({ preventScroll: true });
-      }
-    });
-  }
-
   if (darkQuery.addEventListener) {
     darkQuery.addEventListener('change', sync);
   } else if (darkQuery.addListener) {
@@ -85,7 +66,7 @@
 
   var header = document.querySelector('[data-site-header]');
   var menuButton = document.querySelector('[data-menu-button]');
-  var wideQuery = window.matchMedia('(min-width: 48em)');
+  var wideQuery = window.matchMedia('(min-width: 36em)');
 
   function menuIsOpen() {
     return !!menuButton && menuButton.getAttribute('aria-expanded') === 'true';

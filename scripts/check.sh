@@ -9,7 +9,7 @@ bad() { echo "FAIL: $1"; fail=1; }
 ok() { echo "ok:   $1"; }
 
 # 1. Nothing moves. These words must not appear in theme files, comments included.
-if grep -rnEi 'transition|animation|@keyframes|scroll-behavior|scroll-snap|position:[[:space:]]*(sticky|fixed)|requestAnimationFrame|setInterval|setTimeout|\.animate\(|scrollIntoView|autoplay|<video|<marquee|\.gif' assets/theme _layouts _includes; then
+if grep -rnEi 'transition|animation|@keyframes|scroll-behavior|scroll-snap|position:[[:space:]]*fixed|requestAnimationFrame|setInterval|setTimeout|\.animate\(|scrollIntoView|autoplay|<video|<marquee|\.gif' assets/theme _layouts _includes; then
   bad "motion-related code in the theme"
 else ok "no motion-related code"; fi
 
