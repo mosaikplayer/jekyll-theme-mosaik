@@ -9,6 +9,7 @@ noindex: true
 languages:
   - { code: de, name: Deutsch, prefix: /de, old_anchor: deutsch }
   - { code: en, name: English, prefix: "" }
+  - { code: pt-BR, name: Português (Brasil), prefix: /pt-br }
 
 # Without this, the github-pages gem adds jekyll-theme-primer and its stylesheet.
 theme: null

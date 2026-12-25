@@ -488,6 +488,7 @@ html:not(.js) .menu-button { display: none; }
   color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .language-menu a:hover {
@@ -503,9 +504,12 @@ html:not(.js) .menu-button { display: none; }
   color: var(--color-accent);
 }
 
+/* The bar stays in place, so a list longer than the window scrolls by itself. */
 .language-menu--bar ul {
   top: calc(100% + var(--space-1));
   right: 0;
+  max-height: calc(100vh - var(--bar) - var(--space-3));
+  overflow-y: auto;
 }
 
 .language-menu--bar .icon-globe {

@@ -4,7 +4,8 @@
   1. a link to a former part of the page, such as #deutsch ("old_anchor"); not
      on the home page, which chooses by itself
   2. the home page: the saved choice, else the first language of the browser that
-     the site has. A visitor who comes from another page of the site stays.
+     the site has; pt-BR also serves pt and pt-PT. A visitor who comes from
+     another page of the site stays.
   3. the page for unknown addresses, which GitHub Pages shows for every folder
 {%- endcomment -%}
 {%- if site.languages.size > 1 and lang_prefix == '' -%}
@@ -20,7 +21,7 @@
   <script>(function(l){var a={ {{- script_anchors -}} }[l.hash];if(a)l.replace(a)})(location)</script>
   {%- endif -%}
   {%- if page_path == '/' %}
-  <script>(function(d,l,n){if(d.referrer.indexOf(l.protocol+'//'+l.host+'/')===0)return;var u={ {%- for l in site.languages -%}"{{ l.code | downcase }}":"{{ '/' | prepend: l.prefix | relative_url }}",{%- endfor -%} },w=[],i,c;try{w.push(localStorage.getItem('language'))}catch(x){}w=w.concat(n.languages||n.language);for(i=0;i<w.length;i++){c=String(w[i]).toLowerCase();if(!u.hasOwnProperty(c))c=c.split('-')[0];if(u.hasOwnProperty(c)){if(c!=='{{ lang | downcase }}')l.replace(u[c]+l.search+l.hash);return}}})(document,location,navigator)</script>
+  <script>(function(d,l,n){if(d.referrer.indexOf(l.protocol+'//'+l.host+'/')===0)return;var u={ {%- for l in site.languages -%}{%- assign base = l.code | split: '-' | first -%}{%- if base != l.code -%}"{{ base }}":"{{ '/' | prepend: l.prefix | relative_url }}",{%- endif -%}{%- endfor -%}{%- for l in site.languages -%}"{{ l.code | downcase }}":"{{ '/' | prepend: l.prefix | relative_url }}",{%- endfor -%} },w=[],i,c;try{w.push(localStorage.getItem('language'))}catch(x){}w=w.concat(n.languages||n.language);for(i=0;i<w.length;i++){c=String(w[i]).toLowerCase();if(!u.hasOwnProperty(c))c=c.split('-')[0];if(u.hasOwnProperty(c)){if(c!=='{{ lang | downcase }}')l.replace(u[c]+l.search+l.hash);return}}})(document,location,navigator)</script>
   {%- endif -%}
   {%- if page.layout == 'error' %}
   <script>(function(l){var u={ {%- for l in site.languages -%}{%- if l.prefix and l.prefix != '' -%}{%- assign error_page = site.pages | where: 'layout', 'error' | where: 'lang', l.code | first -%}{%- if error_page -%}"{{ l.prefix | append: '/' | relative_url }}":"{{ error_page.url | relative_url }}",{%- endif -%}{%- endif -%}{%- endfor -%} },p;for(p in u)if(l.pathname.indexOf(p)===0&&l.pathname!==u[p])l.replace(u[p])})(location)</script>

@@ -37,6 +37,11 @@
   {%- include theme/language-url.html prefix=l.prefix %}
   {%- if language_found %}
   <link rel="alternate" hreflang="{{ l.code }}" href="{{ language_url | absolute_url }}">
+  {%- assign language_base = l.code | split: '-' | first %}
+  {%- assign language_general = site.languages | where: 'code', language_base | first %}
+  {%- if language_base != l.code and language_general == nil %}
+  <link rel="alternate" hreflang="{{ language_base }}" href="{{ language_url | absolute_url }}">
+  {%- endif %}
   {%- if l.prefix == nil or l.prefix == '' %}
   <link rel="alternate" hreflang="x-default" href="{{ language_url | absolute_url }}">
   {%- endif %}
