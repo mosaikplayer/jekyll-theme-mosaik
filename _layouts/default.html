@@ -1,10 +1,11 @@
+{%- include theme/language.html -%}
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<html lang="{{ lang }}">
 <head>
 {% include theme/head.html %}
 </head>
 <body>
-  <a class="skip-link" href="#main">{{ site.strings.skip | default: 'Skip to content' }}</a>
+  <a class="skip-link" href="#main">{{ t.skip | default: 'Skip to content' }}</a>
   {% include theme/header.html %}
   <main id="main" tabindex="-1">
 {{ content }}

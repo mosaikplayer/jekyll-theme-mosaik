@@ -1,0 +1,12 @@
+{%- comment -%}
+  Sets language_url to the current page in another language, and language_found
+  to false and the address to that language's home page when it has no such page.
+  Call: {% include theme/language-url.html prefix=l.prefix %}
+{%- endcomment -%}
+{%- assign language_found = true -%}
+{%- assign language_url = page_path | prepend: include.prefix -%}
+{%- assign language_page = site.pages | where: 'url', language_url | first -%}
+{%- if language_page == nil or page.layout == 'error' -%}
+  {%- assign language_found = false -%}
+  {%- assign language_url = '/' | prepend: include.prefix -%}
+{%- endif -%}

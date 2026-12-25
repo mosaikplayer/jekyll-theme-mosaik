@@ -1,0 +1,21 @@
+{%- comment -%}
+  The language of the page. Every layout includes this first. Sets:
+  lang         code of the page's language
+  lang_prefix  folder of that language, '' for the language without a folder
+  page_path    address of the page without that folder, the same in every language
+  t            interface texts of _data/strings.yml, else "strings" in _config.yml
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang | default: 'en' -%}
+{%- assign lang_prefix = '' -%}
+{%- assign page_path = page.url -%}
+{%- for l in site.languages -%}
+  {%- if l.code == lang and l.prefix and l.prefix != '' -%}
+    {%- assign lang_folder = l.prefix | append: '/' -%}
+    {%- assign lang_head = page.url | slice: 0, lang_folder.size -%}
+    {%- if lang_head == lang_folder -%}
+      {%- assign lang_prefix = l.prefix -%}
+      {%- assign page_path = page.url | slice: l.prefix.size, page.url.size -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign t = site.data.strings[lang] | default: site.strings -%}

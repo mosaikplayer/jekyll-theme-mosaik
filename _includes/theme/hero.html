@@ -11,7 +11,7 @@
   {%- endif %}
   {%- endif %}
   <h1 class="hero__headline">{{ hero.headline | default: site.title | escape }}</h1>
-  {%- assign hero_tagline = hero.tagline | default: site.tagline %}
+  {%- assign hero_tagline = hero.tagline | default: t.tagline | default: site.tagline %}
   {%- if hero_tagline and hero_tagline != '' %}
   <p class="hero__tagline">{{ hero_tagline | escape }}</p>
   {%- endif %}

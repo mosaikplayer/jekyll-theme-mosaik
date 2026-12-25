@@ -1,6 +1,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(d){var e=d.documentElement;e.className+=' js';try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')e.setAttribute('data-theme',t)}catch(x){}})(document)</script>
+  {%- include theme/language-script.html %}
   <style>:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
   {%- assign asset_version = site.time | date: '%Y%m%d%H%M%S' %}
   <link rel="stylesheet" href="{{ '/assets/theme/theme.css' | relative_url }}?v={{ asset_version }}">
@@ -10,13 +11,14 @@
 
   {%- assign head_title = site.title -%}
   {%- if page.layout == 'home' -%}
-    {%- if site.tagline and site.tagline != '' -%}
-      {%- assign head_title = site.title | append: ' – ' | append: site.tagline -%}
+    {%- assign head_tagline = t.tagline | default: site.tagline -%}
+    {%- if head_tagline and head_tagline != '' -%}
+      {%- assign head_title = site.title | append: ' – ' | append: head_tagline -%}
     {%- endif -%}
   {%- elsif page.title and page.title != '' -%}
     {%- assign head_title = page.title | append: ' · ' | append: site.title -%}
   {%- endif -%}
-  {%- assign head_description = page.description | default: site.description -%}
+  {%- assign head_description = page.description | default: t.description | default: site.description -%}
   {%- assign head_social_title = page.title | default: site.title -%}
   {%- assign head_image = page.image | default: site.brand.social_image %}
   <title>{{ head_title | strip_html | escape }}</title>
@@ -24,12 +26,23 @@
   <meta name="description" content="{{ head_description | strip_html | escape }}">
   {%- endif %}
   {%- assign head_noindex = false -%}
-  {%- if page.noindex -%}{%- assign head_noindex = true -%}{%- endif -%}
+  {%- if page.noindex or page.layout == 'error' -%}{%- assign head_noindex = true -%}{%- endif -%}
   {%- if site.noindex -%}{%- assign head_noindex = true -%}{%- endif -%}
   {%- if head_noindex %}
   <meta name="robots" content="noindex">
   {%- endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if site.languages.size > 1 and page.layout != 'error' %}
+  {%- for l in site.languages %}
+  {%- include theme/language-url.html prefix=l.prefix %}
+  {%- if language_found %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ language_url | absolute_url }}">
+  {%- if l.prefix == nil or l.prefix == '' %}
+  <link rel="alternate" hreflang="x-default" href="{{ language_url | absolute_url }}">
+  {%- endif %}
+  {%- endif %}
+  {%- endfor %}
+  {%- endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:title" content="{{ head_social_title | strip_html | escape }}">

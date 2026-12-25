@@ -2,12 +2,12 @@
   Sets nav_state for one navigation item: 'page' when the item is the current
   page, 'section' when the current page belongs to the item's tab, else ''.
   Call: {% include theme/nav-current.html item=item %}
-  The value is reset first, because an assignment survives loop iterations.
+  Needs theme/language.html. The value is reset first, because an assignment survives loop iterations.
 {%- endcomment -%}
 {%- assign nav_state = '' -%}
 {%- assign nav_item = include.item -%}
-{%- assign nav_head = page.url | slice: 0, nav_item.url.size -%}
-{%- if page.url == nav_item.url -%}
+{%- assign nav_head = page_path | slice: 0, nav_item.url.size -%}
+{%- if page_path == nav_item.url -%}
   {%- assign nav_state = 'page' -%}
 {%- elsif nav_item.id and page.nav == nav_item.id -%}
   {%- assign nav_state = 'section' -%}

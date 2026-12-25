@@ -1,10 +1,11 @@
 ---
 layout: default
 ---
+{%- include theme/language.html -%}
 <article class="page page--narrow page--center">
   <h1>{{ page.title | escape }}</h1>
   <div class="prose">
 {{ content }}
   </div>
-  <p><a class="button" href="{{ '/' | relative_url }}">{{ site.strings.home | default: 'Back to the home page' }}</a></p>
+  <p><a class="button" href="{{ '/' | prepend: lang_prefix | relative_url }}">{{ t.home | default: 'Back to the home page' }}</a></p>
 </article>

@@ -3,9 +3,10 @@
 A Jekyll theme for the landing page of an app: a home page with screenshots, documentation, a support page, and plain pages such as Imprint and Privacy.
 
 - Static: no transitions or animations. The top bar stays at the top of the window; nothing else moves or follows the scroll position.
-- Light and dark mode with a toggle; the choice is kept in one `localStorage` key, `theme`.
+- Light and dark mode with a toggle; the choice is kept in the `localStorage` key `theme`.
+- One or several languages, each with its own pages, and a language menu in the footer; a choice there is kept in the `localStorage` key `language`. Nothing else is stored.
 - Self-contained: system fonts, no requests to other hosts, no cookies, no framework, no Node build.
-- Works without JavaScript: the site follows the system setting and every tab stays reachable.
+- Works without JavaScript: the site follows the system setting, and every tab and language stays reachable.
 - Builds with GitHub Pages' own Jekyll (3.10, Liquid 4.0.4).
 
 ## Use it
@@ -38,6 +39,7 @@ Pin the theme to a commit. The theme contributes `_layouts/`, `_includes/theme/`
 | `tagline` | string | `…` | home title and hero default |
 | `description` | string | `…` | default meta description |
 | `lang` | string | `en` | default `<html lang>` |
+| `languages` | list of `code`, `name`, `prefix`, `old_anchor` | see [Several languages](#several-languages) | optional; the language menu, in this order |
 | `copyright` | string | `Jane Doe` | holder in the footer; default `title` |
 | `brand.logo` | path | `/assets/site/logo.png` | optional; square logo, bar and hero |
 | `brand.logo_dark` | path | `/assets/site/logo-dark.png` | optional dark variant |
@@ -53,7 +55,7 @@ Pin the theme to a commit. The theme contributes `_layouts/`, `_includes/theme/`
 | `noindex` | boolean | `true` | robots noindex on every page |
 | `strings.*` | strings | see below | interface texts |
 
-Interface texts and their defaults: `strings.skip` "Skip to content", `strings.menu` "Menu", `strings.main_nav` "Main", `strings.footer_nav` "Footer", `strings.dark_mode` "Dark mode", `strings.docs_nav` "Documentation", `strings.docs_menu` "Documentation pages", `strings.pager` "Previous and next page", `strings.previous` "Previous", `strings.next` "Next", `strings.home` "Back to the home page".
+Interface texts and their defaults: `strings.skip` "Skip to content", `strings.menu` "Menu", `strings.main_nav` "Main", `strings.footer_nav` "Footer", `strings.dark_mode` "Dark mode", `strings.docs_nav` "Documentation", `strings.docs_menu` "Documentation pages", `strings.pager` "Previous and next page", `strings.previous` "Previous", `strings.next` "Next", `strings.home` "Back to the home page", `strings.language` "Language". A site with several languages keeps them in `_data/strings.yml` instead.
 
 To override a color in both modes, write the light value on `:root` and the dark value in both dark selectors:
 
@@ -87,6 +89,31 @@ footer:                                # footer only
 ```
 
 The order here is the order of the documentation navigation and of the previous and next links.
+
+### Several languages
+
+Every language has its own pages: one language at the root, each other one in a folder with the same file names, for example `support.md` and `de/support.md`.
+
+```yaml
+# _config.yml
+lang: en
+languages:                             # the order of the menu
+  - { code: de, name: Deutsch, prefix: /de, old_anchor: deutsch }
+  - { code: en, name: English, prefix: "" }
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+  - scope: { path: de }
+    values: { lang: de }
+```
+
+- **Links in the pages** name the folder: `/de/support/` on a German page. The navigation, the logo and the pager add it themselves.
+- **Titles in `_data/navigation.yml` and `_data/docs.yml`:** `title` is the language at the root, `titles` holds the others: `{ title: Privacy, url: /privacy/, titles: { de: Datenschutz } }`. This also works for the headings of the documentation groups. Addresses are written without a folder and must be pages of the site.
+- **Interface texts** are in `_data/strings.yml`, one map per language code with the keys of `strings`, and also `tagline`, `description` and `app_store_label`.
+- **The menu** is the last entry of the footer. It opens the same page in the other language, or that language's home page if there is no such page. The head links the versions of a page with `hreflang`.
+- **First visit:** only the home page at the root chooses: the language picked in the menu before, else the first language of the browser that the site has. It stays when the visitor comes from another page of the site. Every other address opens in its own language.
+- **`old_anchor`** is for a site whose languages were parts of one page before: `/privacy/#deutsch` then opens `/de/privacy/`. The home page has no such links, because it chooses by itself.
+- **Unknown addresses:** GitHub Pages shows `/404.html` for every folder. Below `/de/` that page opens the page of the folder with `layout: error`, for example `de/404.md` with `permalink: /de/404/` and `sitemap: false`.
 
 ### Front matter
 
@@ -138,6 +165,8 @@ bundle exec jekyll serve --baseurl /jekyll-theme-mosaik
 ```bash
 bundle exec jekyll build && scripts/check.sh
 ```
+
+`scripts/check.sh <folder>` checks another built site. With `ALL_LANGUAGES=1` every page must exist in every language.
 
 Templates use only what Liquid 4.0.4 and Jekyll 3.10 offer; `scripts/check.sh` rejects newer features. References: <https://jekyllrb.com/docs/liquid/>, <https://shopify.github.io/liquid/>.
 

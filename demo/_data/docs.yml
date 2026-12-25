@@ -1,8 +1,10 @@
 - title: Basics
+  titles: { de: Grundlagen }
   items:
-    - { title: Overview, url: /docs/ }
-    - { title: Prose styles, url: /docs/prose/ }
-    - { title: "A second page with a rather long title that wraps", url: /docs/second/ }
+    - { title: Overview, url: /docs/, titles: { de: Übersicht } }
+    - { title: Prose styles, url: /docs/prose/, titles: { de: Textformate } }
+    - { title: "A second page with a rather long title that wraps", url: /docs/second/, titles: { de: Eine zweite Seite mit einem ziemlich langen Titel } }
 - title: More
+  titles: { de: Mehr }
   items:
-    - { title: Outside the docs folder, url: /outside/ }
+    - { title: Outside the docs folder, url: /outside/, titles: { de: Außerhalb des Ordners } }

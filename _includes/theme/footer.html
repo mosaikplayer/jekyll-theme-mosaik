@@ -1,15 +1,16 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <nav aria-label="{{ site.strings.footer_nav | default: 'Footer' }}">
+    <nav aria-label="{{ t.footer_nav | default: 'Footer' }}">
       <ul>
         {%- for item in site.data.navigation.main %}
         {%- include theme/nav-current.html item=item %}
-        <li><a href="{{ item.url | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+        <li><a href="{{ item.url | prepend: lang_prefix | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.titles[lang] | default: item.title | escape }}</a></li>
         {%- endfor %}
         {%- for item in site.data.navigation.footer %}
         {%- include theme/nav-current.html item=item %}
-        <li><a href="{{ item.url | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+        <li><a href="{{ item.url | prepend: lang_prefix | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.titles[lang] | default: item.title | escape }}</a></li>
         {%- endfor %}
+        {%- include theme/language-menu.html %}
       </ul>
     </nav>
     <p class="site-footer__meta">

@@ -1,9 +1,14 @@
 #!/bin/sh
-# Automated part of the acceptance checklist. Run from the repository root
-# after a build: bundle exec jekyll build && scripts/check.sh
-# Optional argument: the built site (default _site).
+# Automated part of the acceptance checklist. Run after a build:
+# bundle exec jekyll build && scripts/check.sh
+# Optional argument: the built site (default _site), also of another repository.
 set -u
-SITE="${1:-_site}"
+case "${1:-}" in
+  "") SITE=_site ;;
+  /*) SITE="$1" ;;
+  *) SITE="$PWD/$1" ;;
+esac
+cd "$(dirname "$0")/.." || exit 1
 fail=0
 bad() { echo "FAIL: $1"; fail=1; }
 ok() { echo "ok:   $1"; }
@@ -27,20 +32,20 @@ else ok "Liquid 4 subset"; fi
 if grep -rn '{{ strings\.' _layouts _includes; then bad "strings shorthand in code"; else ok "no strings shorthand"; fi
 if grep -rnE '(badge|frame|heading) *\| *default' _layouts _includes; then bad "true-by-default boolean read through default"; else ok "boolean defaults"; fi
 
-# 4. Storage: one key, nothing else.
-if grep -nE 'document\.cookie|sessionStorage|fetch\(|XMLHttpRequest|sendBeacon' assets/theme/theme.js _includes/theme/head.html; then
+# 4. Storage: two keys, nothing else.
+if grep -rnE 'document\.cookie|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon' assets/theme/theme.js _includes _layouts; then
   bad "unexpected storage or network call"
 else ok "no cookies, no network calls"; fi
-keys=$(grep -ohE "(getItem|setItem|removeItem)\(('[a-z]+'|KEY)" assets/theme/theme.js _includes/theme/head.html | sed -E "s/.*\(//" | sort -u | tr '\n' ' ')
-if [ "$keys" = "'theme' KEY " ] && grep -q "var KEY = 'theme'" assets/theme/theme.js; then ok "only the key 'theme'"; else bad "storage keys: $keys"; fi
+keys=$(grep -rohE "(getItem|setItem|removeItem)\([^,)]*" assets/theme/theme.js _includes _layouts | sed -E "s/.*\(//" | sort -u | tr '\n' ' ')
+if [ "$keys" = "'language' 'theme' KEY " ] && grep -q "var KEY = 'theme'" assets/theme/theme.js; then ok "only the keys 'theme' and 'language'"; else bad "storage keys: $keys"; fi
 
 # 5. No stylesheet imports or remote urls in the CSS.
 if grep -nE 'url\((https?:)?//|@import' assets/theme/theme.css; then bad "remote reference in CSS"; else ok "CSS is self-contained"; fi
 
 if [ ! -d "$SITE" ]; then echo "skip: $SITE not built"; exit $fail; fi
 
-# 6. Built pages load nothing from other hosts (canonical and social meta are not loads).
-if grep -rnE '<(link|script|img|source|iframe|video|audio|embed|object)[^>]*(src|href|srcset)="(https?:)?//' "$SITE" --include='*.html' | grep -v 'rel="canonical"'; then
+# 6. Built pages load nothing from other hosts (canonical, alternate and social meta are not loads).
+if grep -rnE '<(link|script|img|source|iframe|video|audio|embed|object)[^>]*(src|href|srcset)="(https?:)?//' "$SITE" --include='*.html' | grep -vE 'rel="(canonical|alternate)"'; then
   bad "a page loads from another host"
 else ok "no loads from other hosts"; fi
 
@@ -58,5 +63,9 @@ if [ -n "${BASEURL:-}" ]; then
     bad "internal URL without $BASEURL"
   else ok "all internal URLs start with $BASEURL"; fi
 fi
+
+# 9. Internal links and anchors exist, and links stay in the language of their page.
+#    With ALL_LANGUAGES=1, every page must also exist in every language.
+if ruby scripts/check-links.rb "$SITE" "${BASEURL:-}"; then ok "links, anchors and languages"; else bad "links, anchors or languages"; fi
 
 exit $fail

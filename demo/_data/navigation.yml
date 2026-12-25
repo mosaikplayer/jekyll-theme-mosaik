@@ -1,7 +1,7 @@
 main:
-  - { id: features, title: Features,      url: / }
-  - { id: docs,     title: Documentation, url: /docs/ }
-  - { id: support,  title: Support,       url: /support/ }
+  - { id: features, title: Features,      url: /,         titles: { de: Funktionen } }
+  - { id: docs,     title: Documentation, url: /docs/,    titles: { de: Dokumentation } }
+  - { id: support,  title: Support,       url: /support/, titles: { de: Unterstützung } }
 footer:
-  - { title: Imprint, url: /imprint/ }
-  - { title: Privacy, url: /privacy/ }
+  - { title: Imprint, url: /imprint/, titles: { de: Impressum } }
+  - { title: Privacy, url: /privacy/, titles: { de: Datenschutzerklärung } }

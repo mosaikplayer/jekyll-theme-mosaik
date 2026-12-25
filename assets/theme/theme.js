@@ -1,5 +1,6 @@
-/* jekyll-theme-mosaik: the light/dark toggle and the small-screen menu.
-   The stored choice is applied earlier, by the inline script in the head. */
+/* jekyll-theme-mosaik: the light/dark toggle, the small-screen menu and the
+   language menu. The stored choices are applied earlier, by the inline scripts
+   in the head. */
 (function () {
   'use strict';
 
@@ -114,9 +115,55 @@
     wideQuery.addListener(closeWhenWide);
   }
 
+  /* Languages. The links work without this script; it keeps the choice for the
+     next visit to the home page and closes the list. */
+
+  var languageMenu = document.querySelector('[data-language-menu]');
+
+  function closeLanguages() {
+    if (languageMenu) {
+      languageMenu.removeAttribute('open');
+    }
+  }
+
+  if (languageMenu) {
+    Array.prototype.forEach.call(languageMenu.querySelectorAll('[data-language]'), function (link) {
+      link.addEventListener('click', function () {
+        try {
+          localStorage.setItem('language', link.getAttribute('data-language'));
+        } catch (e) {}
+      });
+    });
+
+    /* Safari on iPhone sends no click for a tap on plain text. */
+    document.addEventListener(window.PointerEvent ? 'pointerdown' : 'click', function (event) {
+      if (!languageMenu.contains(event.target)) {
+        closeLanguages();
+      }
+    });
+
+    languageMenu.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !languageMenu.contains(event.relatedTarget)) {
+        closeLanguages();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !languageMenu.hasAttribute('open')) {
+        return;
+      }
+      var focusWasInside = languageMenu.contains(document.activeElement);
+      closeLanguages();
+      if (focusWasInside) {
+        languageMenu.querySelector('summary').focus();
+      }
+    });
+  }
+
   /* A page restored by Back or Forward picks up a choice made elsewhere. */
   window.addEventListener('pageshow', function () {
     apply();
     setMenu(false);
+    closeLanguages();
   });
 })();

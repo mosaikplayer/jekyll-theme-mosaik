@@ -6,6 +6,9 @@ tagline: Placeholder tagline for an app
 description: Placeholder description. This demo shows the theme with dummy content.
 lang: en
 noindex: true
+languages:
+  - { code: de, name: Deutsch, prefix: /de, old_anchor: deutsch }
+  - { code: en, name: English, prefix: "" }
 
 # Without this, the github-pages gem adds jekyll-theme-primer and its stylesheet.
 theme: null

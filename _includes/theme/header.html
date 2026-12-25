@@ -1,6 +1,6 @@
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
-    <a class="brand" href="{{ '/' | relative_url }}">
+    <a class="brand" href="{{ '/' | prepend: lang_prefix | relative_url }}">
       {%- if site.brand.logo and site.brand.logo != '' %}
       {%- if site.brand.logo_dark and site.brand.logo_dark != '' %}
       <img class="brand__logo show-light" src="{{ site.brand.logo | relative_url }}" alt="" width="28" height="28" loading="lazy">
@@ -12,15 +12,15 @@
       <span class="brand__name">{{ site.title | escape }}</span>
     </a>
     <button class="icon-button menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-nav">
-      <span class="visually-hidden">{{ site.strings.menu | default: 'Menu' }}</span>
+      <span class="visually-hidden">{{ t.menu | default: 'Menu' }}</span>
       {%- include theme/icons/menu.svg %}
       {%- include theme/icons/close.svg %}
     </button>
-    <nav class="site-nav" id="site-nav" aria-label="{{ site.strings.main_nav | default: 'Main' }}">
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.main_nav | default: 'Main' }}">
       <ul>
         {%- for item in site.data.navigation.main %}
         {%- include theme/nav-current.html item=item %}
-        <li><a href="{{ item.url | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% elsif nav_state == 'section' %} aria-current="true"{% endif %}>{{ item.title | escape }}</a></li>
+        <li><a href="{{ item.url | prepend: lang_prefix | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% elsif nav_state == 'section' %} aria-current="true"{% endif %}>{{ item.titles[lang] | default: item.title | escape }}</a></li>
         {%- endfor %}
       </ul>
     </nav>

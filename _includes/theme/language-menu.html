@@ -1,0 +1,20 @@
+{%- comment -%}
+  The last entry of the footer list: the same page in the other languages.
+  Writes nothing for a site with one language.
+{%- endcomment -%}
+{%- if site.languages.size > 1 %}
+        <li class="language-menu">
+          <details data-language-menu>
+            <summary>
+              {%- include theme/icons/globe.svg %}
+              {{ t.language | default: 'Language' }}
+            </summary>
+            <ul>
+              {%- for l in site.languages %}
+              {%- include theme/language-url.html prefix=l.prefix %}
+              <li><a href="{{ language_url | relative_url }}" lang="{{ l.code }}" hreflang="{{ l.code }}" data-language="{{ l.code }}"{% if l.code == lang %} aria-current="true"{% endif %}>{{ l.name | escape }}</a></li>
+              {%- endfor %}
+            </ul>
+          </details>
+        </li>
+{%- endif -%}

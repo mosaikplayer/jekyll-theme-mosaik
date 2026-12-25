@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
+{%- include theme/language.html -%}
 <div class="docs">
   <details class="docs-nav docs-nav--inline">
-    <summary>{{ site.strings.docs_menu | default: 'Documentation pages' }}</summary>
+    <summary>{{ t.docs_menu | default: 'Documentation pages' }}</summary>
     {% include theme/docs-nav.html %}
   </details>
   <aside class="docs-nav docs-nav--side">

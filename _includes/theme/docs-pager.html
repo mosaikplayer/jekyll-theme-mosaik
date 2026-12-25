@@ -10,7 +10,7 @@
     {%- if pager_found and pager_next == nil -%}
       {%- assign pager_next = item -%}
     {%- endif -%}
-    {%- if item.url == page.url -%}
+    {%- if item.url == page_path -%}
       {%- assign pager_found = true -%}
       {%- assign pager_prev = pager_last -%}
     {%- endif -%}
@@ -18,15 +18,15 @@
   {%- endfor -%}
 {%- endfor -%}
 {%- if pager_found -%}
-<nav class="pager" aria-label="{{ site.strings.pager | default: 'Previous and next page' }}">
+<nav class="pager" aria-label="{{ t.pager | default: 'Previous and next page' }}">
   <div class="pager__side">
     {%- if pager_prev %}
-    <a href="{{ pager_prev.url | relative_url }}" rel="prev"><span class="pager__label">{{ site.strings.previous | default: 'Previous' }}</span><span class="pager__title">{{ pager_prev.title | escape }}</span></a>
+    <a href="{{ pager_prev.url | prepend: lang_prefix | relative_url }}" rel="prev"><span class="pager__label">{{ t.previous | default: 'Previous' }}</span><span class="pager__title">{{ pager_prev.titles[lang] | default: pager_prev.title | escape }}</span></a>
     {%- endif %}
   </div>
   <div class="pager__side pager__side--next">
     {%- if pager_next %}
-    <a href="{{ pager_next.url | relative_url }}" rel="next"><span class="pager__label">{{ site.strings.next | default: 'Next' }}</span><span class="pager__title">{{ pager_next.title | escape }}</span></a>
+    <a href="{{ pager_next.url | prepend: lang_prefix | relative_url }}" rel="next"><span class="pager__label">{{ t.next | default: 'Next' }}</span><span class="pager__title">{{ pager_next.titles[lang] | default: pager_next.title | escape }}</span></a>
     {%- endif %}
   </div>
 </nav>
