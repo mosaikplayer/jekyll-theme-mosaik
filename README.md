@@ -4,7 +4,7 @@ A Jekyll theme for the landing page of an app: a home page with screenshots, doc
 
 - Static: no transitions or animations. The top bar stays at the top of the window; nothing else moves or follows the scroll position.
 - Light and dark mode with a toggle; the choice is kept in the `localStorage` key `theme`.
-- One or several languages, each with its own pages, and a language menu in the footer; a choice there is kept in the `localStorage` key `language`. Nothing else is stored.
+- One or several languages, each with its own pages, and a language menu in the top bar and in the footer; a choice there is kept in the `localStorage` key `language`. Nothing else is stored.
 - Self-contained: system fonts, no requests to other hosts, no cookies, no framework, no Node build.
 - Works without JavaScript: the site follows the system setting, and every tab and language stays reachable.
 - Builds with GitHub Pages' own Jekyll (3.10, Liquid 4.0.4).
@@ -110,7 +110,7 @@ defaults:
 - **Links in the pages** name the folder: `/de/support/` on a German page. The navigation, the logo and the pager add it themselves.
 - **Titles in `_data/navigation.yml` and `_data/docs.yml`:** `title` is the language at the root, `titles` holds the others: `{ title: Privacy, url: /privacy/, titles: { de: Datenschutz } }`. This also works for the headings of the documentation groups. Addresses are written without a folder and must be pages of the site.
 - **Interface texts** are in `_data/strings.yml`, one map per language code with the keys of `strings`, and also `tagline`, `description` and `app_store_label`.
-- **The menu** is the last entry of the footer. It opens the same page in the other language, or that language's home page if there is no such page. The head links the versions of a page with `hreflang`.
+- **The menu** is an icon in the top bar and the last entry of the footer. It opens the same page in the other language, or that language's home page if there is no such page. The head links the versions of a page with `hreflang`.
 - **First visit:** only the home page at the root chooses: the language picked in the menu before, else the first language of the browser that the site has. It stays when the visitor comes from another page of the site. Every other address opens in its own language.
 - **`old_anchor`** is for a site whose languages were parts of one page before: `/privacy/#deutsch` then opens `/de/privacy/`. The home page has no such links, because it chooses by itself.
 - **Unknown addresses:** GitHub Pages shows `/404.html` for every folder. Below `/de/` that page opens the page of the folder with `layout: error`, for example `de/404.md` with `permalink: /de/404/` and `sitemap: false`.

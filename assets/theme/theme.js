@@ -67,7 +67,7 @@
 
   var header = document.querySelector('[data-site-header]');
   var menuButton = document.querySelector('[data-menu-button]');
-  var wideQuery = window.matchMedia('(min-width: 36em)');
+  var wideQuery = window.matchMedia('(min-width: 40em)');
 
   function menuIsOpen() {
     return !!menuButton && menuButton.getAttribute('aria-expanded') === 'true';
@@ -115,19 +115,27 @@
     wideQuery.addListener(closeWhenWide);
   }
 
-  /* Languages. The links work without this script; it keeps the choice for the
-     next visit to the home page and closes the list. */
+  /* Languages, in the bar and in the footer. The links work without this script;
+     it keeps the choice for the next visit to the home page and closes the lists. */
 
-  var languageMenu = document.querySelector('[data-language-menu]');
+  var languageMenus = Array.prototype.slice.call(document.querySelectorAll('[data-language-menu]'));
 
-  function closeLanguages() {
-    if (languageMenu) {
-      languageMenu.removeAttribute('open');
-    }
+  function closeLanguages(except) {
+    languageMenus.forEach(function (menu) {
+      if (menu !== except) {
+        menu.removeAttribute('open');
+      }
+    });
   }
 
-  if (languageMenu) {
-    Array.prototype.forEach.call(languageMenu.querySelectorAll('[data-language]'), function (link) {
+  function languageMenuAround(node) {
+    return languageMenus.filter(function (menu) {
+      return menu.contains(node);
+    })[0];
+  }
+
+  languageMenus.forEach(function (menu) {
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-language]'), function (link) {
       link.addEventListener('click', function () {
         try {
           localStorage.setItem('language', link.getAttribute('data-language'));
@@ -135,28 +143,34 @@
       });
     });
 
-    /* Safari on iPhone sends no click for a tap on plain text. */
-    document.addEventListener(window.PointerEvent ? 'pointerdown' : 'click', function (event) {
-      if (!languageMenu.contains(event.target)) {
-        closeLanguages();
+    menu.addEventListener('toggle', function () {
+      if (menu.hasAttribute('open')) {
+        setMenu(false);
       }
     });
 
-    languageMenu.addEventListener('focusout', function (event) {
-      if (event.relatedTarget && !languageMenu.contains(event.relatedTarget)) {
-        closeLanguages();
+    menu.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) {
+        menu.removeAttribute('open');
       }
+    });
+  });
+
+  if (languageMenus.length) {
+    /* Safari on iPhone sends no click for a tap on plain text. */
+    document.addEventListener(window.PointerEvent ? 'pointerdown' : 'click', function (event) {
+      closeLanguages(languageMenuAround(event.target));
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape' || !languageMenu.hasAttribute('open')) {
+      if (event.key !== 'Escape') {
         return;
       }
-      var focusWasInside = languageMenu.contains(document.activeElement);
-      closeLanguages();
-      if (focusWasInside) {
-        languageMenu.querySelector('summary').focus();
+      var menu = languageMenuAround(document.activeElement);
+      if (menu && menu.hasAttribute('open')) {
+        menu.querySelector('summary').focus();
       }
+      closeLanguages();
     });
   }
 

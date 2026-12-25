@@ -10,7 +10,9 @@
         {%- include theme/nav-current.html item=item %}
         <li><a href="{{ item.url | prepend: lang_prefix | relative_url }}"{% if nav_state == 'page' %} aria-current="page"{% endif %}>{{ item.titles[lang] | default: item.title | escape }}</a></li>
         {%- endfor %}
-        {%- include theme/language-menu.html %}
+        {%- if site.languages.size > 1 %}
+        <li class="site-footer__language">{% include theme/language-menu.html %}</li>
+        {%- endif %}
       </ul>
     </nav>
     <p class="site-footer__meta">

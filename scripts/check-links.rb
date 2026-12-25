@@ -10,7 +10,8 @@ pages = Dir[File.join(site, '**', '*.html')].to_h do |file|
 end
 problems = []
 
-menu = ->(html) { html[/<details data-language-menu>.*?<\/details>/m].to_s }
+MENU = /<details\b[^>]*\sdata-language-menu>.*?<\/details>/m
+menu = ->(html) { html[MENU].to_s }
 # The addresses of all links; those with the site's own host without it.
 links = lambda do |html|
   origin = html[%r{<link rel="canonical" href="(https?://[^/"]+)/}, 1]
@@ -51,7 +52,7 @@ pages.each do |path, html|
   end
   next if folders.empty?
 
-  links.call(html.sub(menu.call(html), '')).each do |href|
+  links.call(html.gsub(MENU, '')).each do |href|
     next unless href.start_with?("#{base}/")
 
     target = href.delete_prefix(base).sub(/[#?].*/, '')
